@@ -1,0 +1,11 @@
+# Keep API requests out of the client-side app shell.
+/api/*    200
+
+# Missing static assets/data must return a real 404, never index.html as HTML
+# (otherwise browsers report a MIME-type or dynamic-import failure).
+/assets/*    /404.html    404
+/data/*      /404.html    404
+/media/*     /404.html    404
+
+# Client-side routes (e.g. /builder, /search, /compare/:id).
+/*    /index.html    200
